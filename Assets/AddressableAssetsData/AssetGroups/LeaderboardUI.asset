@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: LeaderboardUI
+  m_EditorClassIdentifier: 
+  m_GroupName: LeaderboardUI
+  m_Data:
+    m_SerializedData: []
+  m_GUID: be08fd40dca7b624baa1a707d064c462
+  m_SerializeEntries:
+  - m_GUID: 5ca33c7cecebc7a44bd2ec12c17462d4
+    m_Address: LeaderboardItem
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6eb7cf7db0f203f4bb014a9d39ce4945
+    m_Address: LeaderboardPanel
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: eb72f98ef57de8748a8b5ee837cb019b
+    m_Address: Separator
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 436fcb0eed12a0945a28a2bae151de42, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 83146d2b4601702478ad6478fdfdc61a, type: 2}
+    - {fileID: 11400000, guid: 155c3f0beca97d749adce8c498a19efc, type: 2}

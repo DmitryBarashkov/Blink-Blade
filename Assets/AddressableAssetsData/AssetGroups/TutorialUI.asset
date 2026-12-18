@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: TutorialUI
+  m_EditorClassIdentifier: 
+  m_GroupName: TutorialUI
+  m_Data:
+    m_SerializedData: []
+  m_GUID: bc45a47fe300fec44aec5437d207e2a1
+  m_SerializeEntries:
+  - m_GUID: 1fc0d86efa1e8bf49b475a253d0a7bee
+    m_Address: FirstLevelTutorialScreen
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6c8834629e7e83745932fd442b9bee7a
+    m_Address: DarkForestTutorial
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f0bd9ecd419ab004c9273e6fc073cfb7
+    m_Address: CaveTutorial
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 436fcb0eed12a0945a28a2bae151de42, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: fc6a3a648c9f28843bcfdef56c208ed8, type: 2}
+    - {fileID: 11400000, guid: e545aa5f0aa957e429a79de242e7c5ae, type: 2}

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 468a46d0ae32c3544b7d98094e6448a9, type: 3}
   m_Name: AddressableAssetSettings
   m_EditorClassIdentifier: 
-  m_DefaultGroup: 559762190775ece4aa1474fbad70e97a
+  m_DefaultGroup: 2d9e6b932e5a9524998a3115f64f7e74
   m_currentHash:
     serializedVersion: 2
     Hash: 00000000000000000000000000000000
@@ -44,8 +44,15 @@ MonoBehaviour:
   m_BuildAddressablesWithPlayerBuild: 0
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
-  - {fileID: 11400000, guid: 0a60474df3ac10e45a5584698bca520a, type: 2}
+  - {fileID: 11400000, guid: b20b332fea16e8c43b9d5893a238248b, type: 2}
+  - {fileID: 11400000, guid: 694990b2b92cc774e93dc75b2621390c, type: 2}
   - {fileID: 11400000, guid: 90539250e8145ca4794c3f0795c407b2, type: 2}
+  - {fileID: 11400000, guid: 7b1f6a3e9b61aab4ab7ffeb0f56a6075, type: 2}
+  - {fileID: 11400000, guid: 52ae02c98fbdb3d438f3d35ce1fa1cee, type: 2}
+  - {fileID: 11400000, guid: 8d39956a7a08e6a4b99b7d1c21c92d31, type: 2}
+  - {fileID: 11400000, guid: a4c6d96ddbac9df47afc4cdb928722f6, type: 2}
+  - {fileID: 11400000, guid: 78666176d3cc4e142ad25eae569f3b3f, type: 2}
+  - {fileID: 11400000, guid: eb02f82c1073b4f4a8a006b3abda1a15, type: 2}
   m_BuildSettings:
     m_CompileScriptsInVirtualMode: 0
     m_CleanupStreamingAssetsAfterBuilds: 1
@@ -87,6 +94,7 @@ MonoBehaviour:
   m_LabelTable:
     m_LabelNames:
     - default
+    - models
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: bc4b5c9a5ccd2b742a06ba86bf844c36, type: 2}

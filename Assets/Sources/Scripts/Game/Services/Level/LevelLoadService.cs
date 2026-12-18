@@ -10,10 +10,10 @@ namespace BlinkBlade.Game
 {
     public class LevelLoadService
     {
-        private readonly ZenjectSceneLoader SceneLoader;
+        private const string CommonSceneName = "Common";
+        private const string LoadingSceneName = "Loading";
 
-        private string _commonSceneName = "Common";
-        private string _loadingSceneName = "Loading";
+        private readonly ZenjectSceneLoader SceneLoader;
 
         private int _loadingSceneIndex = 0;
         private int _commonSceneIndex = 1;
@@ -41,7 +41,7 @@ namespace BlinkBlade.Game
                 await LoadCommonScene();
                 await UnloadScene(_currentLevelName);
                 await LoadNewLevel(levelName);
-                await UnloadScene(_loadingSceneName);
+                await UnloadScene(LoadingSceneName);
             }
             catch (Exception exception)
             {
@@ -51,14 +51,14 @@ namespace BlinkBlade.Game
 
         private async UniTask LoadLoadingScreen()
         {
-            Scene loadingScene = SceneManager.GetSceneByName(_loadingSceneName);
+            Scene loadingScene = SceneManager.GetSceneByName(LoadingSceneName);
 
             if (loadingScene.isLoaded)
                 return;
 
             await SceneLoader.LoadSceneAsync(_loadingSceneIndex, LoadSceneMode.Additive).ToUniTask();
 
-            Scene loadedScene = SceneManager.GetSceneByName(_loadingSceneName);
+            Scene loadedScene = SceneManager.GetSceneByName(LoadingSceneName);
 
             if (loadedScene.IsValid())
             {
@@ -68,7 +68,7 @@ namespace BlinkBlade.Game
 
         private async UniTask LoadCommonScene()
         {
-            Scene commonScene = SceneManager.GetSceneByName(_commonSceneName);
+            Scene commonScene = SceneManager.GetSceneByName(CommonSceneName);
 
             if (commonScene.isLoaded)
                 return;
@@ -86,8 +86,15 @@ namespace BlinkBlade.Game
             if (!sceneForUnload.isLoaded)
                 return;
 
-            await SceneManager.UnloadSceneAsync(levelName);
-            await Resources.UnloadUnusedAssets();
+            try
+            {
+                await SceneManager.UnloadSceneAsync(levelName);
+                await Resources.UnloadUnusedAssets();
+            }
+            catch (Exception exception)
+            {
+                throw new Exception(exception.Message);
+            }
         }
 
         private async UniTask LoadNewLevel(string levelName)

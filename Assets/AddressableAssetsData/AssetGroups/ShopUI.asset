@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: ShopUI
+  m_EditorClassIdentifier: 
+  m_GroupName: ShopUI
+  m_Data:
+    m_SerializedData: []
+  m_GUID: fd0f2e59fb440e04fad99cb96be5141c
+  m_SerializeEntries:
+  - m_GUID: c7500a782957413498d9b4a39291aea7
+    m_Address: ShopScreen
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 436fcb0eed12a0945a28a2bae151de42, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: fe96f951d16ae26499e4dfe595975156, type: 2}
+    - {fileID: 11400000, guid: 281cb1c262f1f1f4d98df585306571e4, type: 2}

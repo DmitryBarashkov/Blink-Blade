@@ -1812,7 +1812,7 @@ MonoBehaviour:
   _animationDuration: 0.8
   _reverseAnimationDuration: 0.15
   _loopDelay: 1
-  _showDelay: 3
+  _showDelay: 2
 --- !u!1 &5052281719592015124
 GameObject:
   m_ObjectHideFlags: 0

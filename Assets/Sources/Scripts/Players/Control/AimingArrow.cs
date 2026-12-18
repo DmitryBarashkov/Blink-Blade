@@ -1,6 +1,5 @@
 using System;
 using UnityEngine;
-using Zenject;
 
 namespace BlinkBlade.Players
 {
@@ -12,18 +11,27 @@ namespace BlinkBlade.Players
         private RectTransform _rectTransform;
         private Vector2 _direction;
         private float _maxWidth;
+        private Transform _playerTransform;
+        private bool _isActive;
 
         public Vector2 Direction => _direction;
 
-        [Inject]
-        public void Construct()
+        private void Update()
+        {
+            if (_isActive)
+                SetPosition();
+        }
+
+        public void Initialize(Transform playerTransform)
         {
             _rectTransform = GetComponent<RectTransform>();
             _maxWidth = _rectTransform.sizeDelta.x;
+            _playerTransform = playerTransform;
         }
 
         public void Show()
         {
+            _isActive = true;
             gameObject.SetActive(true);
         }
 
@@ -31,15 +39,16 @@ namespace BlinkBlade.Players
         {
             _rectTransform.sizeDelta = new Vector2(_maxWidth, _rectTransform.sizeDelta.y);
 
+            _isActive = false;
             gameObject.SetActive(false);
         }
 
-        public void SetPosition(Vector3 playerPosition)
+        private void SetPosition()
         {
-            if (playerPosition == Vector3.zero)
-                throw new ArgumentException(nameof(playerPosition));
+            if (_playerTransform == null || _playerTransform.position == Vector3.zero)
+                throw new ArgumentNullException(nameof(_playerTransform));
 
-            Vector3 position = playerPosition + (_playerHeightOffset * Vector3.up);
+            Vector3 position = _playerTransform.position + (_playerHeightOffset * Vector3.up);
             Vector2 playerCanvasPosition = UnityEngine.Camera.main.WorldToScreenPoint(position);
             Vector2 targetPosition = Input.touchCount > 0 ? Input.GetTouch(0).position : Input.mousePosition;
 

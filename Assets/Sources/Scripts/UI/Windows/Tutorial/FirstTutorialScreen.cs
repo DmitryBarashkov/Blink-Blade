@@ -46,11 +46,10 @@ namespace BlinkBlade.UI
                         _aimingTutorial.gameObject.SetActive(true);
                 }).AddTo(this);
 
-            _state.IsFirstThrow
+            _state.IsWeaponThrown
                 .Subscribe(value =>
                 {
-                    if (value)
-                        _teleportTutorial.gameObject.SetActive(true);
+                    _teleportTutorial.gameObject.SetActive(value);
                 }).AddTo(this);
 
             _state.IsFirstTeleport
@@ -68,6 +67,13 @@ namespace BlinkBlade.UI
                 {
                     if (value)
                         _enemyKilledTutorial.gameObject.SetActive(true);
+                }).AddTo(this);
+
+            _state.IsLevelLost
+                .Subscribe(value =>
+                {
+                    if (value)
+                        DisableAllTutorials();
                 }).AddTo(this);
         }
 

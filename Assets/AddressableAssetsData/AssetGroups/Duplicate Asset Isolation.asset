@@ -1,0 +1,110 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Duplicate Asset Isolation
+  m_EditorClassIdentifier: 
+  m_GroupName: Duplicate Asset Isolation
+  m_Data:
+    m_SerializedData: []
+  m_GUID: d8aa9eae1dbd32745ac25d93db5d272b
+  m_SerializeEntries:
+  - m_GUID: 0355349a2cbbdc0469b5d3afcae5b271
+    m_Address: Assets/Sources/Data/UI/Backgrounds/EnergyBar.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 0c63df2441b920749a21981dd80fe6a5
+    m_Address: Assets/Sources/Data/Effects/Textures/glow1.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 188a74a6da716c5479c36f1260260c62
+    m_Address: Assets/Sources/Data/UI/Fonts/Lilita One Regular SDF.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 3aaff1b1248cec044a21ff01992e8d75
+    m_Address: Assets/Sources/Data/UI/Icons/EnergyIcon.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 40350e8b9770db445920e090036649b3
+    m_Address: Assets/Sources/Data/UI/Backgrounds/Panel.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4da525f79855fa94481ae56bab919770
+    m_Address: Assets/Sources/Data/UI/Icons/Coin.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 4e1b9d54ed6c510479c186a82c7f389b
+    m_Address: Assets/Sources/Data/UI/Backgrounds/BluePanel.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 562959664d619304196a3268fa3e5ef6
+    m_Address: Assets/Sources/Data/UI/Icons/EnemyIcon.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 673dccde796f4e444b93173e162b0182
+    m_Address: Assets/Sources/Data/UI/Backgrounds/BlueButton.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 68e6db2ebdc24f95958faec2be5558d6
+    m_Address: Assets/TextMesh Pro/Shaders/TMP_SDF.shader
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 703f3ffe6630a164ea6699377b10e16c
+    m_Address: Assets/Sources/Data/UI/Crosshairs/SpearArrowBold.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 755f199bfd249994ebf50912a08a50e8
+    m_Address: Assets/Sources/Data/UI/Icons/Cross.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: a4b7aa925e537014b89ad89c0d42877f
+    m_Address: Assets/Sources/Data/Enemies/Material/Base Palette Material.mat
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: be4af05952486424b9ee01b2939f84da
+    m_Address: Assets/Sources/Data/UI/Icons/Ads/AdIcon.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e0ce0303a4d6c2c41b96b7b85cab4327
+    m_Address: Assets/Sources/Data/UI/Fonts/Lilita One Regular.ttf
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f01707a6659e5474880c09a5ce961d7a
+    m_Address: Assets/Sources/Data/Enemies/Material/Base Palette Texture.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fe393ace9b354375a9cb14cdbbc28be4
+    m_Address: Assets/TextMesh Pro/Shaders/TMP_SDF-Mobile.shader
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: 436fcb0eed12a0945a28a2bae151de42, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 1e50224e00107694caa0a29dc5db9d33, type: 2}
+    - {fileID: 11400000, guid: 06fcf976ff2721a4d99298410b430452, type: 2}

@@ -36,6 +36,7 @@ namespace BlinkBlade.Players
 
             _cameraOffsetChanger.ClearOffset(true);
             _cameraBoundsInstaller.SetAim(_playerTransform, true);
+            _aimingArrow.Initialize(_playerTransform);
         }
 
         public void ChangeWeapon(Weapon weapon)
@@ -45,14 +46,12 @@ namespace BlinkBlade.Players
 
         public void StartAim()
         {
-            if (_levelState.IsFirstAimingStarted.Value == false)
-                _levelState.IsFirstAimingStarted.Value = true;
+            _levelState.IsFirstAimingStarted.Value = true;
 
             _cameraBoundsInstaller.SetAim(_playerTransform);
 
             _animator.SetAiming(true);
 
-            _aimingArrow.SetPosition(_playerTransform.position);
             _aimingArrow.Show();
         }
 
@@ -62,7 +61,7 @@ namespace BlinkBlade.Players
             {
                 _weapon.Throw(_aimingArrow.Direction, _playerTransform.rotation.y);
                 _cameraBoundsInstaller.SetAim(_weapon.transform);
-                _levelState.IsFirstThrow.Value = true;
+                _levelState.IsWeaponThrown.Value = true;
             }
             else
             {
@@ -81,9 +80,7 @@ namespace BlinkBlade.Players
             _cameraOffsetChanger.SetOffset(_aimingArrow.Direction.normalized);
 
             if (_currentAngle > _maxTurnAngle)
-            {
                 _playerTransform.rotation = Quaternion.LookRotation(_targetDir);
-            }
         }
     }
 }

@@ -17,27 +17,20 @@ namespace BlinkBlade.Game
 
         public event Action AttackBtnPressed;
 
-        public event Action AttackBtnUp;
-
         public event Action MenuOpenBtnPressed;
 
         public event Action ChooseLevelBtnPressed;
 
         public void GetInput()
         {
-            if (Input.GetButton(MenuOpen))
+            if (Input.GetButtonDown(MenuOpen))
                 MenuOpenBtnPressed?.Invoke();
 
-            if (Input.GetButton(ChooseLevelMenu))
+            if (Input.GetButtonDown(ChooseLevelMenu))
                 ChooseLevelBtnPressed?.Invoke();
 
-            if (_isActive == true)
-            {
-                if (Input.GetButton(Attack))
-                    AttackBtnPressed?.Invoke();
-                if (Input.GetButtonUp(Attack))
-                    AttackBtnUp?.Invoke();
-            }
+            if (_isActive == true && Input.GetButtonDown(Attack))
+                AttackBtnPressed?.Invoke();
         }
 
         public async void Activate()

@@ -85,7 +85,6 @@ namespace BlinkBlade.Players
         private void OnEnable()
         {
             _input.AttackBtnPressed += OnAttackButtonPressed;
-            _input.AttackBtnUp += OnAttackButtonUp;
             _input.MenuOpenBtnPressed += OnMenuOpenBtnPressed;
             _groundChecker.Grounded += OnGroundedChange;
             _level.LevelFinished += OnLevelFinished;
@@ -94,7 +93,6 @@ namespace BlinkBlade.Players
         private void OnDisable()
         {
             _input.AttackBtnPressed -= OnAttackButtonPressed;
-            _input.AttackBtnUp -= OnAttackButtonUp;
             _input.MenuOpenBtnPressed -= OnMenuOpenBtnPressed;
             _groundChecker.Grounded -= OnGroundedChange;
             _level.LevelFinished -= OnLevelFinished;
@@ -163,7 +161,7 @@ namespace BlinkBlade.Players
             _rigidBody.useGravity = true;
 
             Defeat();
-            StopAim();
+            StopAim(true);
 
             _state = PlayerState.IsDead;
             _canTeleport = false;
@@ -173,7 +171,6 @@ namespace BlinkBlade.Players
         {
             _collider.enabled = true;
 
-            StopAim();
             SetInvincibility(false);
         }
 
@@ -200,20 +197,18 @@ namespace BlinkBlade.Players
             _gameObject.layer = _isInvincible ? _invincibleMask : _alivelayerMask;
         }
 
-        private void StopAim()
+        private void StartAim()
         {
-            _aimer.StopAim(false);
-            _state = PlayerState.Idle;
+            _aimer.StartAim();
+            _canTeleport = false;
+            _state = PlayerState.IsAiming;
         }
 
-        private void OnAttackButtonUp()
+        private void StopAim(bool isDefeated = false)
         {
-            if (_state == PlayerState.IsAiming)
-            {
-                _aimer.StopAim();
-                _canTeleport = true;
-                _state = PlayerState.Idle;
-            }
+            _aimer.StopAim(isDefeated == false);
+            _canTeleport = true;
+            _state = PlayerState.Idle;
         }
 
         private void OnAttackButtonPressed()
@@ -223,22 +218,32 @@ namespace BlinkBlade.Players
                 _playerStats.CurrentEnergy.Value--;
                 _canTeleport = false;
                 _teleport.Perform();
+                _levelState.IsWeaponThrown.Value = false;
+
+                if (_playerStats.CurrentEnergy.Value == 0)
+                    Defeat(true);
+                else
+                    StartAim();
+
+                return;
             }
-            else if (_playerStats.CurrentEnergy.Value == 0)
+
+            switch (_state)
             {
-                StopAim();
-                Defeat(true);
-            }
-            else
-            {
-                _aimer.StartAim();
-                _state = PlayerState.IsAiming;
+                case PlayerState.Idle:
+                    StartAim();
+                    break;
+                case PlayerState.IsAiming:
+                    StopAim();
+                    break;
+                default:
+                    break;
             }
         }
 
         private void OnMenuOpenBtnPressed()
         {
-            if (_levelState.IsFirstThrow.Value == false)
+            if (_levelState.IsWeaponThrown.Value == false)
             {
                 _state = PlayerState.Idle;
                 _aimer.StopAim(false);
@@ -248,7 +253,9 @@ namespace BlinkBlade.Players
 
         private void Defeat(bool isOutOfEnergy = false)
         {
+            StopAim(true);
             _level.Lose(isOutOfEnergy);
+            _levelState.IsWeaponThrown.Value = false;
 
             if (isOutOfEnergy)
             {
@@ -281,6 +288,7 @@ namespace BlinkBlade.Players
         private void OnLevelFinished()
         {
             SetInvincibility(true);
+            _levelState.IsWeaponThrown.Value = false;
         }
 
         public class Factory : PlaceholderFactory<UnityEngine.Object, Player>

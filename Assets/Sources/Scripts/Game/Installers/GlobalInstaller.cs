@@ -28,7 +28,7 @@ namespace BlinkBlade.Game
         private void BindLoaders()
         {
             Container.Bind<SavesYG>().AsSingle();
-            Container.BindInterfacesTo<Bootstrap>().AsSingle().NonLazy();
+            Container.BindInterfacesAndSelfTo<Bootstrap>().AsSingle();
         }
 
         private void BindData()

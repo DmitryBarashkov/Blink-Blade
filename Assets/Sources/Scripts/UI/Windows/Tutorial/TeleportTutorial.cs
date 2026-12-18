@@ -30,6 +30,9 @@ namespace BlinkBlade.UI
         {
             _handTransform.gameObject.SetActive(false);
             _textTransform.gameObject.SetActive(false);
+
+            _showTimer = 0;
+            _isActive = false;
         }
 
         private void Update()

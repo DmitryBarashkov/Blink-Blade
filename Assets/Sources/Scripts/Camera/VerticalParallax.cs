@@ -1,53 +1,90 @@
+using System.Collections.Generic;
+using Cinemachine;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace BlinkBlade.Camera
 {
     public class VerticalParallax : MonoBehaviour
     {
-        [SerializeField][Range(0f, 1f)] private float parallaxEffectY;
+        [SerializeField] private List<ParallaxLayer> layers = new List<ParallaxLayer>();
 
         private float _lastCameraY;
-        private float _textureUnitSizeY;
         private Transform _cameraTransform;
-        private Transform _transform;
+        private bool _isInitialized;
 
         private void Awake()
         {
-            _transform = transform;
-
-            if (_cameraTransform == null)
-                _cameraTransform = UnityEngine.Camera.main.transform;
-
-            _lastCameraY = _cameraTransform.position.y;
-
-            SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
-
-            if (spriteRenderer != null)
+            foreach (var layer in layers)
             {
-                Sprite sprite = spriteRenderer.sprite;
-                Texture2D texture = sprite.texture;
-                _textureUnitSizeY = sprite.bounds.size.y;
+                if (layer.LayerTransform == null)
+                    continue;
+
+                SpriteRenderer spriteRenderer = layer.LayerTransform.GetComponent<SpriteRenderer>();
+
+                if (spriteRenderer != null)
+                    layer.TextureUnitSizeY = spriteRenderer.bounds.size.y;
             }
         }
 
-        private void LateUpdate()
+        private void OnEnable()
+        {
+            SceneManager.sceneLoaded += OnSceneLoaded;
+            CinemachineCore.CameraUpdatedEvent.AddListener(OnCameraUpdated);
+        }
+
+        private void OnDisable()
+        {
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+            CinemachineCore.CameraUpdatedEvent.RemoveListener(OnCameraUpdated);
+        }
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            _isInitialized = false;
+            _cameraTransform = null;
+        }
+
+        private void OnCameraUpdated(CinemachineBrain brain)
         {
             if (_cameraTransform == null)
-                _cameraTransform = UnityEngine.Camera.main.transform;
-
-            float deltaY = _cameraTransform.position.y - _lastCameraY;
-
-            transform.position += new Vector3(0f, deltaY * parallaxEffectY, 0f);
-            _lastCameraY = _cameraTransform.position.y;
-
-            if (_textureUnitSizeY > 0f)
             {
-                if (Mathf.Abs(_cameraTransform.position.y - _transform.position.y) >= _textureUnitSizeY)
-                {
-                    float offsetPositionBackgroundY = (_cameraTransform.position.y - _transform.position.y) % _textureUnitSizeY;
+                if (brain == null) return;
+                _cameraTransform = brain.transform;
+            }
 
-                    _transform.position = new Vector3(_transform.position.x, _cameraTransform.position.y + offsetPositionBackgroundY, _transform.position.z);
+            if (!_isInitialized)
+            {
+                _lastCameraY = _cameraTransform.position.y;
+                _isInitialized = true;
+                return;
+            }
+
+            float cameraY = _cameraTransform.position.y;
+            float deltaY = cameraY - _lastCameraY;
+            _lastCameraY = cameraY;
+
+            for (int i = 0; i < layers.Count; i++)
+            {
+                ParallaxLayer layer = layers[i];
+                if (layer.LayerTransform == null) continue;
+
+                Vector3 pos = layer.LayerTransform.position;
+                pos.y += deltaY * layer.ParallaxEffectY;
+
+                if (layer.TextureUnitSizeY > 0f)
+                {
+                    float distanceY = cameraY - pos.y;
+
+                    while (Mathf.Abs(distanceY) >= layer.TextureUnitSizeY)
+                    {
+                        float direction = Mathf.Sign(distanceY);
+                        pos.y += layer.TextureUnitSizeY * direction;
+                        distanceY = cameraY - pos.y;
+                    }
                 }
+
+                layer.LayerTransform.position = pos;
             }
         }
     }
