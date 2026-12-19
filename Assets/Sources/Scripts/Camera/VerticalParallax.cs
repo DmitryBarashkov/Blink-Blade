@@ -30,30 +30,24 @@ namespace BlinkBlade.Camera
         private void OnEnable()
         {
             SceneManager.sceneLoaded += OnSceneLoaded;
-            CinemachineCore.CameraUpdatedEvent.AddListener(OnCameraUpdated);
         }
 
         private void OnDisable()
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
-            CinemachineCore.CameraUpdatedEvent.RemoveListener(OnCameraUpdated);
         }
 
-        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-        {
-            _isInitialized = false;
-            _cameraTransform = null;
-        }
-
-        private void OnCameraUpdated(CinemachineBrain brain)
+        private void LateUpdate()
         {
             if (_cameraTransform == null)
             {
-                if (brain == null) return;
-                _cameraTransform = brain.transform;
+                if (UnityEngine.Camera.main == null)
+                    return;
+
+                _cameraTransform = UnityEngine.Camera.main.transform;
             }
 
-            if (!_isInitialized)
+            if (_isInitialized == false)
             {
                 _lastCameraY = _cameraTransform.position.y;
                 _isInitialized = true;
@@ -67,7 +61,9 @@ namespace BlinkBlade.Camera
             for (int i = 0; i < layers.Count; i++)
             {
                 ParallaxLayer layer = layers[i];
-                if (layer.LayerTransform == null) continue;
+
+                if (layer.LayerTransform == null)
+                    continue;
 
                 Vector3 pos = layer.LayerTransform.position;
                 pos.y += deltaY * layer.ParallaxEffectY;
@@ -79,6 +75,7 @@ namespace BlinkBlade.Camera
                     while (Mathf.Abs(distanceY) >= layer.TextureUnitSizeY)
                     {
                         float direction = Mathf.Sign(distanceY);
+
                         pos.y += layer.TextureUnitSizeY * direction;
                         distanceY = cameraY - pos.y;
                     }
@@ -86,6 +83,12 @@ namespace BlinkBlade.Camera
 
                 layer.LayerTransform.position = pos;
             }
+        }
+
+        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+        {
+            _isInitialized = false;
+            _cameraTransform = null;
         }
     }
 }
