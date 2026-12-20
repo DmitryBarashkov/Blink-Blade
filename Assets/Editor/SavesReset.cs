@@ -23,6 +23,8 @@ public class ResetYGOnPlay
                 PlayerPrefs.DeleteAll();
                 System.IO.File.Delete(path);
                 PlayerPrefs.Save();
+                
+                Debug.Log("Файл сохранения очищен");
             }
         }
     }

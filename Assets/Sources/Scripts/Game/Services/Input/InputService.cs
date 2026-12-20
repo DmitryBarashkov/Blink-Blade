@@ -15,7 +15,9 @@ namespace BlinkBlade.Game
         private bool _isActive = false;
         private float _activateDelay = 0.1f;
 
-        public event Action AttackBtnPressed;
+        public event Action AttackBtnDown;
+
+        public event Action AttackBtnUp;
 
         public event Action MenuOpenBtnPressed;
 
@@ -29,8 +31,14 @@ namespace BlinkBlade.Game
             if (Input.GetButtonDown(ChooseLevelMenu))
                 ChooseLevelBtnPressed?.Invoke();
 
-            if (_isActive == true && Input.GetButtonDown(Attack))
-                AttackBtnPressed?.Invoke();
+            if (_isActive == true)
+            {
+                if (Input.GetButtonDown(Attack))
+                    AttackBtnDown?.Invoke();
+
+                if (Input.GetButtonUp(Attack))
+                    AttackBtnUp?.Invoke();
+            }
         }
 
         public async void Activate()

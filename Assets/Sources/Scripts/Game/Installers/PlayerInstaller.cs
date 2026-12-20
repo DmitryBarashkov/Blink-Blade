@@ -64,6 +64,7 @@ namespace BlinkBlade.Game
         private void BindPlayerUtils()
         {
             Container.Bind<PlayerWeaponController>().AsSingle();
+            Container.BindInterfacesAndSelfTo<PlayerInputController>().AsSingle();
             Container.Bind<PlayerStats>().AsSingle().WithArguments(_weaponId, _skinId, _energy, _coins);
             Container.Bind<Teleport>().AsSingle();
             Container.Bind<Aimer>().AsSingle();
