@@ -20,11 +20,11 @@ RenderSettings:
   m_FogDensity: 1
   m_LinearFogStart: -10
   m_LinearFogEnd: 80
-  m_AmbientSkyColor: {r: 1.1416092, g: 1.2942307, b: 1.226, a: 1}
-  m_AmbientEquatorColor: {r: 0, g: 0.254717, b: 0, a: 1}
-  m_AmbientGroundColor: {r: 0.013809988, g: 0.02830188, b: 0.002803488, a: 1}
+  m_AmbientSkyColor: {r: 1.313621, g: 1.3671169, b: 1.4146688, a: 1}
+  m_AmbientEquatorColor: {r: 1.1887974, g: 1.2125733, b: 1.2422932, a: 1}
+  m_AmbientGroundColor: {r: 1.4196079, g: 1.3490196, b: 1.2784314, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 0
+  m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 0}
   m_HaloStrength: 1
@@ -96,7 +96,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: 926939d8cf139054d9cab9245ecd8d31, type: 2}
+  m_LightingDataAsset: {fileID: 112000000, guid: 114de890ddfff674d9d40d5b1ecbe05d, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: b5180f94e3e38634b8e329d1a47d014e, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -312,14 +312,6 @@ PrefabInstance:
     - target: {fileID: 4307359723694103888, guid: 6c4df081784d9dc408dd7389a2551379, type: 3}
       propertyPath: m_Name
       value: ForestLight
-      objectReference: {fileID: 0}
-    - target: {fileID: 5250398380091591636, guid: 6c4df081784d9dc408dd7389a2551379, type: 3}
-      propertyPath: m_Intensity
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5250398380091591636, guid: 6c4df081784d9dc408dd7389a2551379, type: 3}
-      propertyPath: m_Lightmapping
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7802856592496419304, guid: 6c4df081784d9dc408dd7389a2551379, type: 3}
       propertyPath: m_LocalPosition.x

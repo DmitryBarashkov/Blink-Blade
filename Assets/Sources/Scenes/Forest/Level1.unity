@@ -20,11 +20,11 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: -10
   m_LinearFogEnd: 40
-  m_AmbientSkyColor: {r: 1.1416092, g: 1.2942307, b: 1.226, a: 1}
-  m_AmbientEquatorColor: {r: 0.5970136, g: 0.8490566, b: 0.47659308, a: 1}
-  m_AmbientGroundColor: {r: 0.5332055, g: 0.9150943, b: 0.5222944, a: 1}
+  m_AmbientSkyColor: {r: 1.313621, g: 1.3671169, b: 1.4146688, a: 1}
+  m_AmbientEquatorColor: {r: 1.1887974, g: 1.2125733, b: 1.2422932, a: 1}
+  m_AmbientGroundColor: {r: 1.4196079, g: 1.3490196, b: 1.2784314, a: 1}
   m_AmbientIntensity: 2
-  m_AmbientMode: 0
+  m_AmbientMode: 1
   m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
   m_SkyboxMaterial: {fileID: 0}
   m_HaloStrength: 0.5
@@ -96,7 +96,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 112000000, guid: a21aa91c5b8778a448fb148302d5d5d4, type: 2}
+  m_LightingDataAsset: {fileID: 112000008, guid: 114de890ddfff674d9d40d5b1ecbe05d, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: b5180f94e3e38634b8e329d1a47d014e, type: 2}
 --- !u!196 &4
 NavMeshSettings:
