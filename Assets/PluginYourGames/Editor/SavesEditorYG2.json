@@ -7,11 +7,11 @@
     false,
     false
   ],
-  "idSave": 64,
-  "Level": 7,
+  "idSave": 69,
+  "Level": 4,
   "Energy": 53,
-  "Coins": 440,
-  "Rating": 440,
+  "Coins": 505,
+  "Rating": 505,
   "IsFinishedGame": false,
   "WeaponId": 0,
   "SkinId": 0,
@@ -63,9 +63,11 @@
     0,
     0,
     0,
+    0,
     0
   ],
   "PurchasedSkinItemsIds": [
+    0,
     0,
     0,
     0,
