@@ -10,8 +10,8 @@ using YG;
 [DefaultExecutionOrder(2)]
 public static class StartSceneBootstrapper
 {
-    private const string StartScenePath = "Assets/Sources/Scenes/Service/Loading.unity";
-    private const string PhotoScenePath = "Assets/Sources/Scenes/Service/Photo.unity";
+    private const string StartScenePath = "Assets/_Project/Scenes/Service/Loading.unity";
+    private const string PhotoScenePath = "Assets/_Project/Scenes/Service/Photo.unity";
 
     static StartSceneBootstrapper()
     {
@@ -24,7 +24,8 @@ public static class StartSceneBootstrapper
         {
             string currentScene = EditorSceneManager.GetActiveScene().path;
 
-            if (currentScene == StartScenePath || currentScene == PhotoScenePath) return;
+            if (currentScene == StartScenePath || currentScene == PhotoScenePath) 
+                return;
 
             int levelNumber = GetLevelNumberFromName(EditorSceneManager.GetActiveScene().name);
 
@@ -34,7 +35,6 @@ public static class StartSceneBootstrapper
             EditorPrefs.SetString("LeftScenePath", currentScene);
             EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo();
             EditorSceneManager.OpenScene(StartScenePath);
-
         }
 
         if (state == PlayModeStateChange.EnteredEditMode)

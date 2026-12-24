@@ -16,9 +16,6 @@ namespace BlinkBlade.Game
             if (YG2.saves.IsAdsDisabled)
                 YG2.StickyAdActivity(false);
 
-            if (SceneManager.GetActiveScene().buildIndex != 0)
-                return;
-
             _levelService.LoadLevel(YG2.saves.Level).Forget();
         }
 

@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 5ab959563ba91f34cb3d30302f84bca5
+guid: ff2e40bd6a74b7e42b4ac513b611dfcc
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -102,7 +102,7 @@ TextureImporter:
     compressionQuality: 75
     crunchedCompression: 0
     allowsAlphaSplitting: 0
-    overridden: 1
+    overridden: 0
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
