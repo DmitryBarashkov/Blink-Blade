@@ -7,8 +7,8 @@ namespace BlinkBlade.UI
 {
     public class BuyByAdsButton : UIButton
     {
-        [Inject] private ShopService _shopService;
-        [Inject] private AdService _adService;
+        [Inject] private readonly ShopService _shopService;
+        [Inject] private readonly AdService _adService;
 
         [SerializeField] private ShopItem _weaponItem;
 

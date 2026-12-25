@@ -7,6 +7,9 @@ namespace BlinkBlade.Players
 {
     public class Teleport
     {
+        private const float HorizontalOffset = 0.8f;
+        private const float VerticalOffset = 1.4f;
+
         private Weapon _weapon;
         private Transform _playerTransform;
         private CapsuleCollider _safePositionCollider;
@@ -17,8 +20,6 @@ namespace BlinkBlade.Players
         private LevelState _levelState;
         private float _playerHeight;
         private LayerMask _obstacleMask = LayerMask.GetMask("Ground");
-        private float _horizontalOffset = 0.8f;
-        private float _verticalOffset = 1.8f;
 
         [Inject]
         public void Construct(IAudioService audioService, LevelState levelState, CameraBoundsInstaller cameraBoundsInstaller)
@@ -80,15 +81,15 @@ namespace BlinkBlade.Players
 
         private Vector3 GetCorrectedHorizontalPosition(Vector3 targetPosition, Vector3 direction)
         {
-            if (Physics.Raycast(targetPosition, direction, out RaycastHit hit, _horizontalOffset, _obstacleMask))
-                targetPosition.x = hit.point.x - (direction.x * _horizontalOffset);
+            if (Physics.Raycast(targetPosition, direction, out RaycastHit hit, HorizontalOffset, _obstacleMask))
+                targetPosition.x = hit.point.x - (direction.x * HorizontalOffset);
 
             return targetPosition;
         }
 
         private Vector3 GetCorrectedCeilingPosition(float halfHeight, Vector3 position)
         {
-            float checkDistance = halfHeight + _verticalOffset;
+            float checkDistance = halfHeight + VerticalOffset;
 
             if (Physics.Raycast(position, Vector3.up, out RaycastHit hit, checkDistance, _obstacleMask))
             {
@@ -103,7 +104,7 @@ namespace BlinkBlade.Players
 
         private Vector3 GetCorrectedFloorPosition(float halfHeight, Vector3 position)
         {
-            float checkDist = halfHeight + _horizontalOffset;
+            float checkDist = halfHeight + HorizontalOffset;
 
             if (Physics.Raycast(position, Vector3.down, out RaycastHit hit, checkDist, _obstacleMask))
                 position.y = hit.point.y;

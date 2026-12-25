@@ -7,10 +7,10 @@ namespace BlinkBlade.UI
 {
     public class SettingsPanel : MonoBehaviour
     {
+        [Inject] private readonly IAudioService _audioService;
+
         [SerializeField] private RectTransform _gearIcon;
         [SerializeField] private CanvasGroup _canvasGroup;
-
-        [Inject] private IAudioService _audioService;
 
         private RectTransform _rectTransform;
 

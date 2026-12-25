@@ -5,8 +5,7 @@ TagManager:
   serializedVersion: 2
   tags:
   - Photo
-  - asteroid
-  - ship
+  - EnemySpawnPoint
   layers:
   - Default
   - TransparentFX

@@ -7,9 +7,9 @@ namespace BlinkBlade.UI
 {
     public class DebugEnergyButton : UIButton
     {
-        [SerializeField] private RectTransform _screen;
+        [Inject] private readonly PlayerStats _playerStats;
 
-        [Inject] private PlayerStats _playerStats;
+        [SerializeField] private RectTransform _screen;
 
         private int _energyBoost = 50;
 

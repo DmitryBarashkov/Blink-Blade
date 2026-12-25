@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 
-using BlinkBlade.Common;
 using BlinkBlade.Enemies;
 
 using UnityEngine;

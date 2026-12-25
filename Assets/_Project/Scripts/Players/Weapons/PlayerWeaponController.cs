@@ -50,9 +50,8 @@ namespace BlinkBlade.Players
                 Weapon newWeapon = _weapons[newWeaponId].GetComponent<Weapon>();
 
                 if (newWeapon != null)
-                {
                     ChangeWeapon(newWeapon);
-                }
+
             }).AddTo(Disposables);
         }
 

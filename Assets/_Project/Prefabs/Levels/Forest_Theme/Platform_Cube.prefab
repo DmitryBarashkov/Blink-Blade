@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 622115273007482789}
   - component: {fileID: 1312869447429894186}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: FrontBack (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1999172334001497026}
   - component: {fileID: 8724530534925650935}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: FrontBack (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -178,7 +178,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2579519129757385201}
   - component: {fileID: 5085080017795987242}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -262,7 +262,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5745403712190600198}
   - component: {fileID: 7773287408487844877}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -346,7 +346,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3327029767118701748}
   - component: {fileID: 4769877865462393438}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Rear
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -429,7 +429,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1502343802383148737}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Bottom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -464,7 +464,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7468610088694669400}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Top
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -500,7 +500,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5990204893818442539}
   - component: {fileID: 1905277397727231600}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Back
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -584,7 +584,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6371979058565259780}
   - component: {fileID: 1540631183146461214}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: FrontBack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -668,7 +668,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4501895043993481607}
   - component: {fileID: 5116959776638376945}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Frontback
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -804,7 +804,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 66a32afd130b8bd40a1d2dfc25cfa8b0, type: 3}
       propertyPath: m_Name
-      value: Platform_Cube 1
+      value: Platform_Cube
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 66a32afd130b8bd40a1d2dfc25cfa8b0, type: 3}
+      propertyPath: m_Layer
+      value: 8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -819,6 +823,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 66a32afd130b8bd40a1d2dfc25cfa8b0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6764830447187707153}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 66a32afd130b8bd40a1d2dfc25cfa8b0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1373284454309617234}
   m_SourcePrefab: {fileID: 100100000, guid: 66a32afd130b8bd40a1d2dfc25cfa8b0, type: 3}
 --- !u!4 &4907171307807185032 stripped
 Transform:
@@ -851,3 +858,17 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 0.5000005, z: 3.0000002}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &1373284454309617234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5715656039276626482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30535b38de8572740a93b55edc2c321f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _spawnObjectType: 3
+  _sound: 13

@@ -6,9 +6,9 @@ namespace BlinkBlade.UI
 {
     public class StartTutorialLevelButton : UIButton
     {
-        [SerializeField] private UIScreen _tutorialScreen;
+        [Inject] private readonly Level _level;
 
-        [Inject] private Level _level;
+        [SerializeField] private UIScreen _tutorialScreen;
 
         public override void HandleClick()
         {

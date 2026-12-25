@@ -12,10 +12,10 @@ namespace BlinkBlade.UI
         private const float ExpandedWidth = 330f;
         private const float CollapsedWidth = 0;
 
+        [Inject] private readonly IAudioService _audioService;
+
         [SerializeField] private CanvasGroup _canvasGroup;
         [SerializeField] private float _animationDuration = 0.3f;
-
-        [Inject] private IAudioService _audioService;
 
         private RectTransform _rectTransform;
 

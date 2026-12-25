@@ -5,8 +5,8 @@ namespace BlinkBlade.UI
 {
     public class StartButton : UIButton
     {
-        [Inject] private BetweenLevelScreen _screen;
-        [Inject] private Level _level;
+        [Inject] private readonly BetweenLevelScreen _screen;
+        [Inject] private readonly Level _level;
 
         public override void HandleClick()
         {

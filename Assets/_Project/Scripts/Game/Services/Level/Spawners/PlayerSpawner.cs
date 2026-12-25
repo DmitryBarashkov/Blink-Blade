@@ -13,9 +13,9 @@ namespace BlinkBlade.Game
     {
         private readonly CompositeDisposable Disposables = new CompositeDisposable();
 
-        [Inject] private Player.Factory _playerFactory;
-        [Inject] private PlayerStats _stats;
-        [Inject(Id = "Skins")] private List<PlayerEquipment> _skins;
+        [Inject] private readonly Player.Factory _playerFactory;
+        [Inject] private readonly PlayerStats _stats;
+        [Inject(Id = "Skins")] private readonly List<PlayerEquipment> _skins;
 
         private Player _player;
         private PlayerSpawnPoint _spawnPoint;

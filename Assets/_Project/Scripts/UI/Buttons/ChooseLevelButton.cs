@@ -9,10 +9,10 @@ namespace BlinkBlade.UI
 {
     public class ChooseLevelButton : UIButton
     {
+        [Inject] private readonly LevelLoadService _service;
+
         [SerializeField] private TextMeshProUGUI _input;
         [SerializeField] private RectTransform _screen;
-
-        [Inject] private LevelLoadService _service;
 
         public override void HandleClick()
         {

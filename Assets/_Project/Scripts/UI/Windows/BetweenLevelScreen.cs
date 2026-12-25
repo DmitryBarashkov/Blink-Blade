@@ -11,12 +11,12 @@ namespace BlinkBlade.UI
 {
     public class BetweenLevelScreen : MonoBehaviour
     {
+        [Inject] private readonly InputService _input;
+        [Inject] private readonly PlayerStats _playerStats;
+
         [SerializeField] private TextMeshProUGUI _levelNumber;
         [SerializeField] private TextMeshProUGUI _coinsText;
         [SerializeField] private RectTransform _chooseLevelScreen;
-
-        [Inject] private InputService _input;
-        [Inject] private PlayerStats _playerStats;
 
         private GameObject _gameObject;
 

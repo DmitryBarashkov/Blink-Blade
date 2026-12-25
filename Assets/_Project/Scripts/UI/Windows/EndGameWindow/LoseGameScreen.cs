@@ -7,9 +7,9 @@ namespace BlinkBlade.UI
 {
     public class LoseGameScreen : MonoBehaviour
     {
-        [SerializeField] private TextMeshProUGUI _levelNumber;
+        [Inject] private readonly Level _level;
 
-        [Inject] private Level _level;
+        [SerializeField] private TextMeshProUGUI _levelNumber;
 
         private void OnEnable()
         {

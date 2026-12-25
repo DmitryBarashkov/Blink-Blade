@@ -1,6 +1,4 @@
-using System;
 using DG.Tweening;
-using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,7 +15,6 @@ namespace BlinkBlade.UI
 
         [Header("Тайминги")]
         [SerializeField] private float _clickDuration = 0.3f;
-        [SerializeField] private float _animationDuration = 0.8f;
         [SerializeField] private float _reverseAnimationDuration = 0.15f;
         [SerializeField] private float _loopDelay = 1f;
         [SerializeField] private float _showDelay = 3f;

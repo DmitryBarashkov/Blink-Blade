@@ -12,8 +12,8 @@ namespace BlinkBlade.UI
 {
     public class ShopEnergyButton : UIButton
     {
-        [Inject] private PlayerStats _playerStats;
-        [Inject] private AdService _adService;
+        [Inject] private readonly PlayerStats _playerStats;
+        [Inject] private readonly AdService _adService;
 
         [Header("UI Elements")]
         [SerializeField] private Button _rewardedButton;

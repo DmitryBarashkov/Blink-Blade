@@ -7,7 +7,7 @@ namespace BlinkBlade.Game
 {
     public class Bootstrap : IInitializable
     {
-        [Inject] private LevelLoadService _levelService;
+        [Inject] private readonly LevelLoadService _levelService;
 
         public void Initialize()
         {

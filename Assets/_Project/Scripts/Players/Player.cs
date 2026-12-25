@@ -15,12 +15,12 @@ namespace BlinkBlade.Players
     [RequireComponent(typeof(HitEffectSpawner))]
     public class Player : MonoBehaviour
     {
+        [Inject] private readonly PlayerStats _playerStats;
+        [Inject] private readonly Level _level;
+
         [SerializeField] private ParticleSystem _teleportEffect;
         [SerializeField] private WeaponHandler _weaponHandler;
         [SerializeField] private GroundChecker _groundChecker;
-
-        [Inject] private PlayerStats _playerStats;
-        [Inject] private Level _level;
 
         private Transform _transform;
         private Vector3 _initialPosition;

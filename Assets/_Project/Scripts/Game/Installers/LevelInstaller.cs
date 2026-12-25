@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 
-using BlinkBlade.Camera;
 using BlinkBlade.Enemies;
 using BlinkBlade.Props;
 using BlinkBlade.UI;
+
 using UnityEngine;
 using YG;
 using Zenject;
@@ -12,6 +12,9 @@ namespace BlinkBlade.Game
 {
     public class LevelInstaller : MonoInstaller, ILevelData
     {
+        [Inject] private readonly LevelBridge _levelBridge;
+        [Inject] private readonly LevelLoadService _levelLoadService;
+
         [SerializeField] private PlayerSpawnPoint _playerSpawnPoint;
         [SerializeField] private List<EnemySpawnPoint> _enemySpawnPoints;
         [SerializeField] private List<ArrowTrap> _arrowTraps;
@@ -26,9 +29,6 @@ namespace BlinkBlade.Game
         [Header("Tutorial Level Settings")]
         [SerializeField] private bool _isTutorialLevel;
         [SerializeField] private UIScreen _tutorialScreenPrefab;
-
-        [Inject] private LevelBridge _levelBridge;
-        [Inject] private LevelLoadService _levelLoadService;
 
         public override void InstallBindings()
         {

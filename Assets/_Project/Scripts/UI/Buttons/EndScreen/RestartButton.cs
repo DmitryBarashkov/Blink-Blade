@@ -6,8 +6,8 @@ namespace BlinkBlade.UI
 {
     public class RestartButton : EndScreenButton
     {
-        [Inject] private Level _level;
-        [Inject] private LevelState _levelState;
+        [Inject] private readonly Level _level;
+        [Inject] private readonly LevelState _levelState;
 
         public override void HandleClick()
         {

@@ -8,10 +8,10 @@ namespace BlinkBlade.UI
 {
     public class ChooseShopItem : UIButton
     {
+        [Inject] private readonly PlayerStats _playerStats;
+
         [SerializeField] private Toggle _toggle;
         [SerializeField] private ShopItem _item;
-
-        [Inject] private PlayerStats _playerStats;
 
         public override void HandleClick()
         {

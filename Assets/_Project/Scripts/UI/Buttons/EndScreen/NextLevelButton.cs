@@ -11,9 +11,9 @@ namespace BlinkBlade.UI
     {
         private const string RestartAfterFinish = "RestartAfterFinish";
 
-        [Inject] private LevelLoadService _levelService;
-        [Inject] private Level _level;
-        [Inject] private CameraBoundsInstaller _cameraBoundsInstaller;
+        [Inject] private readonly LevelLoadService _levelService;
+        [Inject] private readonly Level _level;
+        [Inject] private readonly CameraBoundsInstaller _cameraBoundsInstaller;
 
         public override void HandleClick()
         {

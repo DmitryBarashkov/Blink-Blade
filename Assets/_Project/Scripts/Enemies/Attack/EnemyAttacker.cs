@@ -2,7 +2,6 @@ using System;
 using BlinkBlade.Game;
 using BlinkBlade.Players;
 using UnityEngine;
-using Zenject;
 
 namespace BlinkBlade.Enemies
 {

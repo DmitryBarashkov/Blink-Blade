@@ -9,7 +9,7 @@ namespace BlinkBlade.UI
     [RequireComponent(typeof(Button))]
     public abstract class InformationTutorial : MonoBehaviour
     {
-        [Inject] private InputService _input;
+        [Inject] private readonly InputService _input;
 
         [SerializeField] private CanvasGroup _canvasGroup;
         [SerializeField] private Transform _textTransform;

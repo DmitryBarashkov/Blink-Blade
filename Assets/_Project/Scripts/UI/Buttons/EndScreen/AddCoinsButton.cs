@@ -6,7 +6,7 @@ namespace BlinkBlade.UI
 {
     public class AddCoinsButton : EndScreenButton
     {
-        [Inject] private AdService _adService;
+        [Inject] private readonly AdService _adService;
 
         [SerializeField] private WinGameScreen _winScreen;
 

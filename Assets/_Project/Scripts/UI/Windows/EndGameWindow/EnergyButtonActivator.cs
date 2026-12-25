@@ -6,9 +6,9 @@ namespace BlinkBlade.UI
 {
     public class EnergyButtonActivator : MonoBehaviour
     {
-        [SerializeField] private RectTransform _energyPanel;
+        [Inject] private readonly LevelState _levelState;
 
-        [Inject] private LevelState _levelState;
+        [SerializeField] private RectTransform _energyPanel;
 
         private void OnEnable()
         {

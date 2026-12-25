@@ -8,11 +8,11 @@ namespace BlinkBlade.Game
 {
     public class PlayerInstaller : MonoInstaller
     {
+        [Inject(Id = "Weapons")] private readonly List<PlayerEquipment> _weapons;
+
         [SerializeField] private Weapon _defaultWeaponPrefab;
         [SerializeField] private Player _defaultPlayerPrefab;
         [SerializeField] private AimingArrow _aimingArrow;
-
-        [Inject(Id = "Weapons")] private List<PlayerEquipment> _weapons;
 
         private int _weaponId;
         private int _skinId;

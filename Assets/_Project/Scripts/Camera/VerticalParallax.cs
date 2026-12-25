@@ -11,7 +11,6 @@ namespace BlinkBlade.Camera
 
         private float _lastCameraY;
         private Transform _cameraTransform;
-        private bool _isInitialized;
 
         private void Awake()
         {
@@ -27,16 +26,6 @@ namespace BlinkBlade.Camera
             }
         }
 
-        private void OnEnable()
-        {
-            SceneManager.sceneLoaded += OnSceneLoaded;
-        }
-
-        private void OnDisable()
-        {
-            SceneManager.sceneLoaded -= OnSceneLoaded;
-        }
-
         private void LateUpdate()
         {
             if (_cameraTransform == null)
@@ -45,13 +34,6 @@ namespace BlinkBlade.Camera
                     return;
 
                 _cameraTransform = UnityEngine.Camera.main.transform;
-            }
-
-            if (_isInitialized == false)
-            {
-                _lastCameraY = _cameraTransform.position.y;
-                _isInitialized = true;
-                return;
             }
 
             float cameraY = _cameraTransform.position.y;
@@ -83,12 +65,6 @@ namespace BlinkBlade.Camera
 
                 layer.LayerTransform.position = pos;
             }
-        }
-
-        private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
-        {
-            _isInitialized = false;
-            _cameraTransform = null;
         }
     }
 }

@@ -10,15 +10,15 @@ namespace BlinkBlade.UI
 {
     public class WinGameScreen : MonoBehaviour
     {
+        [Inject] private readonly Level _level;
+        [Inject] private readonly PlayerStats _playerStats;
+
         [SerializeField] private TextMeshProUGUI _enemiesCountText;
         [SerializeField] private TextMeshProUGUI _coinsCountText;
         [SerializeField] private TextMeshProUGUI _levelNumberText;
 
         [SerializeField] private AddCoinsButton _addCoinsButton;
         [SerializeField] private AddEnergyButton _addEnergyButton;
-
-        [Inject] private Level _level;
-        [Inject] private PlayerStats _playerStats;
 
         private int _coinsFactor = 5;
         private float _effectDuration = 1f;

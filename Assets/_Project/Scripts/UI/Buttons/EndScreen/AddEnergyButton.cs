@@ -8,8 +8,8 @@ namespace BlinkBlade.UI
 {
     public class AddEnergyButton : EndScreenButton
     {
-        [Inject] private PlayerStats _playerStats;
-        [Inject] private AdService _adService;
+        [Inject] private readonly PlayerStats _playerStats;
+        [Inject] private readonly AdService _adService;
 
         private string _rewardId = "AddPlayerEnergy";
 

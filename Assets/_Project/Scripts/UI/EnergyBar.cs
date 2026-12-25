@@ -12,11 +12,11 @@ namespace BlinkBlade.UI
 {
     public class EnergyBar : MonoBehaviour
     {
+        [Inject] private readonly PlayerStats _playerStats;
+        [Inject] private readonly Level _level;
+
         [SerializeField] private TextMeshProUGUI _valueText;
         [SerializeField] private Image _image;
-
-        [Inject] private PlayerStats _playerStats;
-        [Inject] private Level _level;
 
         private float _minFillAmount = 0.25f;
         private float _maxFillAmount = 1;

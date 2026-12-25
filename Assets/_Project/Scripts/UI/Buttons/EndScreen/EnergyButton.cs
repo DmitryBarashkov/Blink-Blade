@@ -1,4 +1,3 @@
-using BlinkBlade.Common;
 using BlinkBlade.Game;
 using BlinkBlade.Players;
 using Zenject;
@@ -7,10 +6,10 @@ namespace BlinkBlade.UI
 {
     public class EnergyButton : EndScreenButton
     {
-        [Inject] private Level _level;
-        [Inject] private LevelState _levelState;
-        [Inject] private PlayerStats _playerStats;
-        [Inject] private AdService _adService;
+        [Inject] private readonly Level _level;
+        [Inject] private readonly LevelState _levelState;
+        [Inject] private readonly PlayerStats _playerStats;
+        [Inject] private readonly AdService _adService;
 
         private int _addCount = 3;
         private string _rewardId = "AddEnergyForLevel";
